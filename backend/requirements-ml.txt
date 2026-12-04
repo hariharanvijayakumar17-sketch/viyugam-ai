@@ -1,0 +1,9 @@
+# Optional offline ML inference engines (prefetched into local wheelhouse / model cache before air-gap)
+ultralytics>=8.3.0
+onnxruntime>=1.19.0
+openvino>=2024.4.0
+insightface>=0.7.3
+open-clip-torch>=2.26.1
+fast-alpr>=0.3.0
+paddleocr>=2.8.1
+argostranslate>=1.9.6

@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime / Generated Data (keep synthetic demo generator script, exclude generated binary artifacts)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.mp4
+*.avi
+*.mkv
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log
