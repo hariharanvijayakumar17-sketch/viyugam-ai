@@ -1,0 +1,50 @@
+# VIYUGAM AI — 100% Air-Gapped Forensic Investigation Workstation Stack
+# Zero cloud egress: inference worker uses network_mode: none; local UI/API uses internal-only network.
+
+services:
+  viyugam-inference-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: viyugam-inference-worker
+    network_mode: "none"
+    environment:
+      - VIYUGAM_AIR_GAPPED_MODE=true
+      - VIYUGAM_ZERO_CLOUD_EGRESS=true
+    volumes:
+      - ./data:/app/data
+      - ./evidence_ro:/mnt/evidence:ro
+    command: ["python3", "-c", "import time; print('[VIYUGAM] Air-gapped inference boundary ready (network_mode: none)'); time.sleep(86400)"]
+
+  viyugam-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: viyugam-backend
+    networks:
+      - airgap_internal
+    environment:
+      - VIYUGAM_AIR_GAPPED_MODE=true
+      - VIYUGAM_ZERO_CLOUD_EGRESS=true
+    volumes:
+      - ./data:/app/data
+      - ./evidence_ro:/mnt/evidence:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  viyugam-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: viyugam-frontend
+    networks:
+      - airgap_internal
+    depends_on:
+      - viyugam-backend
+    ports:
+      - "127.0.0.1:8080:80"
+
+networks:
+  airgap_internal:
+    driver: bridge
+    internal: true
