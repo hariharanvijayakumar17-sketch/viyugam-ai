@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, Header, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from backend.config import settings
@@ -159,13 +159,15 @@ def require_permission(permission: str):
 
     def _dependency(
         credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+        x_viyugam_token: str | None = Header(default=None, alias="X-Viyugam-Token"),
     ) -> SessionPrincipal:
-        if credentials is None:
+        raw_token = credentials.credentials if credentials is not None else x_viyugam_token
+        if not raw_token:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Missing Bearer token — FIR-locked login required",
             )
-        principal = verify_session_token(credentials.credentials)
+        principal = verify_session_token(raw_token)
         allowed = ROLE_PERMISSIONS.get(principal.role, set())
         if permission not in allowed:
             raise HTTPException(
