@@ -162,7 +162,7 @@ export function toDataUrl(absPath: string | null | undefined): string {
 async function apiFetch<T>(url: string, token?: string, init?: RequestInit): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(token ? { Authorization: `Bearer ${token}`, "X-Viyugam-Token": token } : {}),
   };
   const res = await fetch(url, { ...init, headers: { ...headers, ...(init?.headers as Record<string, string>) } });
   if (!res.ok) {
