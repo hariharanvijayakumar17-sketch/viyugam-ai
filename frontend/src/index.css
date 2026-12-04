@@ -1,0 +1,18 @@
+@import "./styles/tokens.css";
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+.leaflet-container {
+  background-color: #E8EEF3;
+  font-family: var(--font-sans);
+}
